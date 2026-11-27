@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test src/lib/auth/permissions.test.ts",
     "prisma:generate": "prisma generate",
-    "db:validate": "prisma validate"
+    "db:validate": "prisma validate",
+    "db:check": "node --experimental-strip-types scripts/db-connection-check.ts"
   },
   "dependencies": {
     "@prisma/client": "^7.10.1",
@@ -21,7 +22,9 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "@prisma/adapter-pg": "7.10.1",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -38,11 +41,6 @@
   },
   "overrides": {
     "effect": "3.22.1"
-  },
-  "pnpm": {
-    "overrides": {
-      "effect": "3.22.1"
-    }
   },
   "packageManager": "pnpm@10.34.9",
   "allowScripts": {
